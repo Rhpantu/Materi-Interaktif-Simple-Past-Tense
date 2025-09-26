@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Past Tense Adventure - Media Pembelajaran Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&display=swap');
+        
+        * {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-in {
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideIn 0.6s ease forwards;
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #667eea; }
+        }
+        
+        .verb-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .verb-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .correct-answer {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .wrong-answer {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .score-animation {
+            animation: scoreUp 0.5s ease;
+        }
+        
+        @keyframes scoreUp {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-white mb-4 bounce-in">🕰️ Simple Past Tense Adventure 🕰️</h1>
+            <p class="text-xl text-white/90 typewriter">Media Pembelajaran Interaktif - Belajar Masa Lampau dalam Bahasa Inggris</p>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <button onclick="showSection('materi')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                📚 Materi Pembelajaran
+            </button>
+            <button onclick="showSection('simulasi')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                ✍️ Buat Kalimat
+            </button>
+            <button onclick="showSection('verbs')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                📖 Daftar Kata Kerja
+            </button>
+            <button onclick="showSection('kuis')" class="nav-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                🎯 Kuis Interaktif
+            </button>
+            <button onclick="showSection('refleksi')" class="nav-btn bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                💭 Refleksi Belajar
+            </button>
+        </div>
+
+        <!-- Materi Section -->
+        <div id="materi" class="section">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">📚 Apa itu Simple Past Tense?</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-2xl slide-in">
+                            <h3 class="text-xl font-semibold text-blue-700 mb-3">🎯 Pengertian</h3>
+                            <p class="text-gray-700 mb-3"><strong>Bahasa Indonesia:</strong> Simple Past Tense adalah bentuk waktu yang digunakan untuk menyatakan kejadian atau tindakan yang sudah selesai di masa lampau.</p>
+                            <p class="text-gray-600"><strong>English:</strong> Simple Past Tense is used to talk about actions that happened and finished in the past.</p>
+                            <div class="mt-3 bg-blue-50 p-3 rounded-lg">
+                                <p class="text-sm text-blue-600"><strong>Contoh:</strong> Saya bermain sepak bola kemarin → I played football yesterday.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-green-100 to-emerald-100 p-6 rounded-2xl slide-in">
+                            <h3 class="text-xl font-semibold text-green-700 mb-3">📝 Rumus (Formula)</h3>
+                            <div class="space-y-3">
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p class="text-gray-700"><strong>Kalimat Positif:</strong> Subjek + Kata Kerja Bentuk 2 + Objek</p>
+                                    <p class="text-sm text-green-600">Subject + Verb 2 + Object</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p class="text-gray-700"><strong>Kalimat Negatif:</strong> Subjek + did not + Kata Kerja Bentuk 1 + Objek</p>
+                                    <p class="text-sm text-green-600">Subject + did not + Verb 1 + Object</p>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded-lg">
+                                    <p class="text-gray-700"><strong>Kalimat Tanya:</strong> Did + Subjek + Kata Kerja Bentuk 1 + Objek?</p>
+                                    <p class="text-sm text-green-600">Did + Subject + Verb 1 + Object?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-2xl slide-in">
+                            <h3 class="text-xl font-semibold text-purple-700 mb-3">⏰ Keterangan Waktu</h3>
+                            <p class="text-gray-700 mb-3">Kata-kata yang menunjukkan waktu lampau:</p>
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">yesterday (kemarin)</span>
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">last week (minggu lalu)</span>
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">ago (yang lalu)</span>
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">in 2020 (pada tahun 2020)</span>
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">last night (tadi malam)</span>
+                                <span class="bg-purple-50 px-3 py-1 rounded-full text-purple-700">this morning (tadi pagi)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-orange-100 to-red-100 p-6 rounded-2xl slide-in">
+                            <h3 class="text-xl font-semibold text-orange-700 mb-3">✨ Contoh Kalimat</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-orange-50 p-3 rounded">
+                                    <p><strong>Positif:</strong> Dia <span class="text-red-600 font-bold">mengunjungi</span> neneknya.</p>
+                                    <p class="text-gray-600">She <span class="text-red-600 font-bold">visited</span> her grandmother.</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded">
+                                    <p><strong>Negatif:</strong> Mereka <span class="text-red-600 font-bold">tidak menonton</span> TV.</p>
+                                    <p class="text-gray-600">They <span class="text-red-600 font-bold">did not watch</span> TV.</p>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded">
+                                    <p><strong>Tanya:</strong> <span class="text-red-600 font-bold">Apakah</span> kamu <span class="text-red-600 font-bold">makan</span> sarapan?</p>
+                                    <p class="text-gray-600"><span class="text-red-600 font-bold">Did</span> you <span class="text-red-600 font-bold">eat</span> breakfast?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulasi Section -->
+        <div id="simulasi" class="section hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-green-800 mb-6 text-center">✍️ Mari Buat Kalimat Simple Past Tense!</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-700 mb-4">🎮 Pembuat Kalimat Interaktif</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Subjek (Subject):</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="selectSubject('I')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">I (Saya)</button>
+                                    <button onclick="selectSubject('You')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">You (Kamu)</button>
+                                    <button onclick="selectSubject('He')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">He (Dia L)</button>
+                                    <button onclick="selectSubject('She')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">She (Dia P)</button>
+                                    <button onclick="selectSubject('We')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">We (Kami)</button>
+                                    <button onclick="selectSubject('They')" class="subject-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded-lg transition-all text-sm">They (Mereka)</button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Kata Kerja Bentuk Lampau (Past Verb):</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectVerb('played', 'bermain')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">played (bermain)</button>
+                                    <button onclick="selectVerb('watched', 'menonton')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">watched (menonton)</button>
+                                    <button onclick="selectVerb('visited', 'mengunjungi')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">visited (mengunjungi)</button>
+                                    <button onclick="selectVerb('studied', 'belajar')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">studied (belajar)</button>
+                                    <button onclick="selectVerb('cooked', 'memasak')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">cooked (memasak)</button>
+                                    <button onclick="selectVerb('went', 'pergi')" class="verb-btn bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded-lg transition-all text-sm">went (pergi)</button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Objek/Pelengkap (Object):</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectObject('football', 'sepak bola')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">football (sepak bola)</button>
+                                    <button onclick="selectObject('TV', 'TV')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">TV (TV)</button>
+                                    <button onclick="selectObject('my friend', 'teman saya')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">my friend (teman saya)</button>
+                                    <button onclick="selectObject('English', 'bahasa Inggris')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">English (bahasa Inggris)</button>
+                                    <button onclick="selectObject('dinner', 'makan malam')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">dinner (makan malam)</button>
+                                    <button onclick="selectObject('to school', 'ke sekolah')" class="object-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-2 rounded-lg transition-all text-sm">to school (ke sekolah)</button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Tambah Keterangan Waktu (Time Signal):</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="selectTime('yesterday', 'kemarin')" class="time-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-2 rounded-lg transition-all text-sm">yesterday (kemarin)</button>
+                                    <button onclick="selectTime('last week', 'minggu lalu')" class="time-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-2 rounded-lg transition-all text-sm">last week (minggu lalu)</button>
+                                    <button onclick="selectTime('this morning', 'tadi pagi')" class="time-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-2 rounded-lg transition-all text-sm">this morning (tadi pagi)</button>
+                                    <button onclick="selectTime('last night', 'tadi malam')" class="time-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-2 rounded-lg transition-all text-sm">last night (tadi malam)</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <button onclick="clearSentence()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-all mr-2">
+                                🗑️ Hapus
+                            </button>
+                            <button onclick="generateRandomSentence()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg transition-all">
+                                🎲 Acak
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-green-700 mb-4">📝 Kalimat Kamu</h3>
+                        <div id="sentence-display" class="bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-lg min-h-32 border-2 border-dashed border-green-300 flex items-center justify-center">
+                            <p class="text-gray-500 text-center">Buat kalimatmu dengan memilih pilihan di sebelah kiri!</p>
+                        </div>
+                        
+                        <div class="mt-6 space-y-4">
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">💡 Jenis Kalimat:</h4>
+                                <div class="space-y-2">
+                                    <button onclick="makeSentenceType('positive')" class="w-full text-left bg-green-100 hover:bg-green-200 text-green-800 p-2 rounded transition-all text-sm">
+                                        ✅ Kalimat Positif (Positive Sentence)
+                                    </button>
+                                    <button onclick="makeSentenceType('negative')" class="w-full text-left bg-red-100 hover:bg-red-200 text-red-800 p-2 rounded transition-all text-sm">
+                                        ❌ Kalimat Negatif (Negative Sentence)
+                                    </button>
+                                    <button onclick="makeSentenceType('question')" class="w-full text-left bg-blue-100 hover:bg-blue-200 text-blue-800 p-2 rounded transition-all text-sm">
+                                        ❓ Kalimat Tanya (Question Sentence)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verbs Section -->
+        <div id="verbs" class="section hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-purple-800 mb-6 text-center">📖 Daftar Kata Kerja Past Tense</h2>
+                
+                <div class="mb-6 text-center">
+                    <div class="inline-flex bg-gray-100 rounded-lg p-1">
+                        <button onclick="showVerbType('regular')" id="regular-tab" class="px-4 py-2 rounded-md font-semibold transition-all bg-purple-500 text-white">
+                            Regular Verbs (Beraturan)
+                        </button>
+                        <button onclick="showVerbType('irregular')" id="irregular-tab" class="px-4 py-2 rounded-md font-semibold transition-all text-gray-600">
+                            Irregular Verbs (Tidak Beraturan)
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="regular-verbs" class="verb-section">
+                    <div class="mb-6 bg-green-50 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold text-green-800 mb-2">📚 Aturan Regular Verbs</h3>
+                        <p class="text-green-700">Kata kerja beraturan membentuk bentuk lampau dengan menambahkan <strong>-ed</strong> pada kata kerja dasar.</p>
+                        <p class="text-sm text-green-600 mt-2"><strong>Rumus:</strong> Kata Kerja + ed = Kata Kerja Lampau</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="verb-card bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-lg" onclick="showVerbExample('play', 'played', 'bermain', 'I played soccer yesterday.', 'Saya bermain sepak bola kemarin.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">⚽</div>
+                                <div class="font-semibold text-blue-800">play → played</div>
+                                <div class="text-sm text-blue-600">bermain</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-green-100 to-green-200 p-4 rounded-lg" onclick="showVerbExample('watch', 'watched', 'menonton', 'She watched a movie last night.', 'Dia menonton film tadi malam.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">📺</div>
+                                <div class="font-semibold text-green-800">watch → watched</div>
+                                <div class="text-sm text-green-600">menonton</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-purple-100 to-purple-200 p-4 rounded-lg" onclick="showVerbExample('visit', 'visited', 'mengunjungi', 'We visited the museum.', 'Kami mengunjungi museum.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🏛️</div>
+                                <div class="font-semibold text-purple-800">visit → visited</div>
+                                <div class="text-sm text-purple-600">mengunjungi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-orange-100 to-orange-200 p-4 rounded-lg" onclick="showVerbExample('cook', 'cooked', 'memasak', 'Mom cooked delicious food.', 'Ibu memasak makanan lezat.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">👩‍🍳</div>
+                                <div class="font-semibold text-orange-800">cook → cooked</div>
+                                <div class="text-sm text-orange-600">memasak</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-lg" onclick="showVerbExample('clean', 'cleaned', 'membersihkan', 'They cleaned their room.', 'Mereka membersihkan kamar mereka.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🧹</div>
+                                <div class="font-semibold text-pink-800">clean → cleaned</div>
+                                <div class="text-sm text-pink-600">membersihkan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-teal-100 to-teal-200 p-4 rounded-lg" onclick="showVerbExample('study', 'studied', 'belajar', 'He studied English hard.', 'Dia belajar bahasa Inggris dengan giat.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">📖</div>
+                                <div class="font-semibold text-teal-800">study → studied</div>
+                                <div class="text-sm text-teal-600">belajar</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-indigo-100 to-indigo-200 p-4 rounded-lg" onclick="showVerbExample('walk', 'walked', 'berjalan', 'I walked to school.', 'Saya berjalan ke sekolah.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🚶</div>
+                                <div class="font-semibold text-indigo-800">walk → walked</div>
+                                <div class="text-sm text-indigo-600">berjalan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-cyan-100 to-cyan-200 p-4 rounded-lg" onclick="showVerbExample('help', 'helped', 'membantu', 'She helped her mother.', 'Dia membantu ibunya.')">
+                            <div class="text-center">
+                                <div class="text-2xl mb-2">🤝</div>
+                                <div class="font-semibold text-cyan-800">help → helped</div>
+                                <div class="text-sm text-cyan-600">membantu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="irregular-verbs" class="verb-section hidden">
+                    <div class="mb-6 bg-red-50 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold text-red-800 mb-2">📚 Aturan Irregular Verbs</h3>
+                        <p class="text-red-700">Kata kerja tidak beraturan <strong>tidak mengikuti</strong> aturan -ed. Mereka memiliki bentuk lampau khusus yang harus dihafalkan!</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-5 gap-3">
+                        <div class="verb-card bg-gradient-to-br from-red-100 to-red-200 p-3 rounded-lg" onclick="showVerbExample('go', 'went', 'pergi', 'I went to school yesterday.', 'Saya pergi ke sekolah kemarin.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🚶</div>
+                                <div class="font-semibold text-red-800 text-sm">go → went</div>
+                                <div class="text-xs text-red-600">pergi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-yellow-100 to-yellow-200 p-3 rounded-lg" onclick="showVerbExample('eat', 'ate', 'makan', 'She ate pizza for lunch.', 'Dia makan pizza untuk makan siang.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🍕</div>
+                                <div class="font-semibold text-yellow-800 text-sm">eat → ate</div>
+                                <div class="text-xs text-yellow-600">makan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-indigo-100 to-indigo-200 p-3 rounded-lg" onclick="showVerbExample('see', 'saw', 'melihat', 'We saw a beautiful sunset.', 'Kami melihat matahari terbenam yang indah.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">👀</div>
+                                <div class="font-semibold text-indigo-800 text-sm">see → saw</div>
+                                <div class="text-xs text-indigo-600">melihat</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-cyan-100 to-cyan-200 p-3 rounded-lg" onclick="showVerbExample('buy', 'bought', 'membeli', 'Dad bought a new car.', 'Ayah membeli mobil baru.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🛒</div>
+                                <div class="font-semibold text-cyan-800 text-sm">buy → bought</div>
+                                <div class="text-xs text-cyan-600">membeli</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-emerald-100 to-emerald-200 p-3 rounded-lg" onclick="showVerbExample('come', 'came', 'datang', 'They came to the party.', 'Mereka datang ke pesta.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🎉</div>
+                                <div class="font-semibold text-emerald-800 text-sm">come → came</div>
+                                <div class="text-xs text-emerald-600">datang</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-violet-100 to-violet-200 p-3 rounded-lg" onclick="showVerbExample('take', 'took', 'mengambil', 'He took many photos.', 'Dia mengambil banyak foto.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">📸</div>
+                                <div class="font-semibold text-violet-800 text-sm">take → took</div>
+                                <div class="text-xs text-violet-600">mengambil</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-rose-100 to-rose-200 p-3 rounded-lg" onclick="showVerbExample('give', 'gave', 'memberi', 'She gave me a gift.', 'Dia memberi saya hadiah.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🎁</div>
+                                <div class="font-semibold text-rose-800 text-sm">give → gave</div>
+                                <div class="text-xs text-rose-600">memberi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-lime-100 to-lime-200 p-3 rounded-lg" onclick="showVerbExample('make', 'made', 'membuat', 'Mom made a cake.', 'Ibu membuat kue.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🎂</div>
+                                <div class="font-semibold text-lime-800 text-sm">make → made</div>
+                                <div class="text-xs text-lime-600">membuat</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-pink-100 to-pink-200 p-3 rounded-lg" onclick="showVerbExample('write', 'wrote', 'menulis', 'I wrote a letter to my friend.', 'Saya menulis surat untuk teman saya.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">✍️</div>
+                                <div class="font-semibold text-pink-800 text-sm">write → wrote</div>
+                                <div class="text-xs text-pink-600">menulis</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-blue-100 to-blue-200 p-3 rounded-lg" onclick="showVerbExample('read', 'read', 'membaca', 'She read a book last night.', 'Dia membaca buku tadi malam.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">📚</div>
+                                <div class="font-semibold text-blue-800 text-sm">read → read</div>
+                                <div class="text-xs text-blue-600">membaca</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-green-100 to-green-200 p-3 rounded-lg" onclick="showVerbExample('drink', 'drank', 'minum', 'We drank coffee this morning.', 'Kami minum kopi tadi pagi.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">☕</div>
+                                <div class="font-semibold text-green-800 text-sm">drink → drank</div>
+                                <div class="text-xs text-green-600">minum</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-orange-100 to-orange-200 p-3 rounded-lg" onclick="showVerbExample('sing', 'sang', 'menyanyi', 'They sang a beautiful song.', 'Mereka menyanyikan lagu yang indah.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🎵</div>
+                                <div class="font-semibold text-orange-800 text-sm">sing → sang</div>
+                                <div class="text-xs text-orange-600">menyanyi</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-purple-100 to-purple-200 p-3 rounded-lg" onclick="showVerbExample('swim', 'swam', 'berenang', 'He swam in the pool.', 'Dia berenang di kolam renang.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🏊</div>
+                                <div class="font-semibold text-purple-800 text-sm">swim → swam</div>
+                                <div class="text-xs text-purple-600">berenang</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-teal-100 to-teal-200 p-3 rounded-lg" onclick="showVerbExample('run', 'ran', 'berlari', 'I ran to catch the bus.', 'Saya berlari untuk mengejar bus.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🏃</div>
+                                <div class="font-semibold text-teal-800 text-sm">run → ran</div>
+                                <div class="text-xs text-teal-600">berlari</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-red-100 to-pink-200 p-3 rounded-lg" onclick="showVerbExample('break', 'broke', 'memecahkan', 'She broke the glass accidentally.', 'Dia memecahkan gelas secara tidak sengaja.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">💥</div>
+                                <div class="font-semibold text-red-800 text-sm">break → broke</div>
+                                <div class="text-xs text-red-600">memecahkan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-yellow-100 to-orange-200 p-3 rounded-lg" onclick="showVerbExample('speak', 'spoke', 'berbicara', 'He spoke English fluently.', 'Dia berbicara bahasa Inggris dengan lancar.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🗣️</div>
+                                <div class="font-semibold text-yellow-800 text-sm">speak → spoke</div>
+                                <div class="text-xs text-yellow-600">berbicara</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-indigo-100 to-purple-200 p-3 rounded-lg" onclick="showVerbExample('know', 'knew', 'mengetahui', 'I knew the answer.', 'Saya mengetahui jawabannya.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🧠</div>
+                                <div class="font-semibold text-indigo-800 text-sm">know → knew</div>
+                                <div class="text-xs text-indigo-600">mengetahui</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-cyan-100 to-blue-200 p-3 rounded-lg" onclick="showVerbExample('fly', 'flew', 'terbang', 'The bird flew high in the sky.', 'Burung itu terbang tinggi di langit.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🐦</div>
+                                <div class="font-semibold text-cyan-800 text-sm">fly → flew</div>
+                                <div class="text-xs text-cyan-600">terbang</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-emerald-100 to-green-200 p-3 rounded-lg" onclick="showVerbExample('grow', 'grew', 'tumbuh', 'The flowers grew beautifully.', 'Bunga-bunga itu tumbuh dengan indah.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🌱</div>
+                                <div class="font-semibold text-emerald-800 text-sm">grow → grew</div>
+                                <div class="text-xs text-emerald-600">tumbuh</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-violet-100 to-pink-200 p-3 rounded-lg" onclick="showVerbExample('draw', 'drew', 'menggambar', 'She drew a beautiful picture.', 'Dia menggambar gambar yang indah.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🎨</div>
+                                <div class="font-semibold text-violet-800 text-sm">draw → drew</div>
+                                <div class="text-xs text-violet-600">menggambar</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-rose-100 to-red-200 p-3 rounded-lg" onclick="showVerbExample('feel', 'felt', 'merasakan', 'I felt happy yesterday.', 'Saya merasa bahagia kemarin.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">😊</div>
+                                <div class="font-semibold text-rose-800 text-sm">feel → felt</div>
+                                <div class="text-xs text-rose-600">merasakan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-lime-100 to-green-200 p-3 rounded-lg" onclick="showVerbExample('find', 'found', 'menemukan', 'We found the lost key.', 'Kami menemukan kunci yang hilang.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🔍</div>
+                                <div class="font-semibold text-lime-800 text-sm">find → found</div>
+                                <div class="text-xs text-lime-600">menemukan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-pink-100 to-purple-200 p-3 rounded-lg" onclick="showVerbExample('think', 'thought', 'berpikir', 'He thought about the problem.', 'Dia memikirkan masalah itu.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">💭</div>
+                                <div class="font-semibold text-pink-800 text-sm">think → thought</div>
+                                <div class="text-xs text-pink-600">berpikir</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-blue-100 to-indigo-200 p-3 rounded-lg" onclick="showVerbExample('sleep', 'slept', 'tidur', 'The baby slept peacefully.', 'Bayi itu tidur dengan tenang.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">😴</div>
+                                <div class="font-semibold text-blue-800 text-sm">sleep → slept</div>
+                                <div class="text-xs text-blue-600">tidur</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-card bg-gradient-to-br from-green-100 to-teal-200 p-3 rounded-lg" onclick="showVerbExample('win', 'won', 'menang', 'Our team won the match.', 'Tim kami memenangkan pertandingan.')">
+                            <div class="text-center">
+                                <div class="text-xl mb-1">🏆</div>
+                                <div class="font-semibold text-green-800 text-sm">win → won</div>
+                                <div class="text-xs text-green-600">menang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="verb-example" class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-lg hidden">
+                    <h4 class="text-lg font-semibold text-indigo-800 mb-3">📝 Contoh Kalimat</h4>
+                    <div id="example-content" class="text-gray-700"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Refleksi Section -->
+        <div id="refleksi" class="section hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-pink-800 mb-6 text-center">💭 Refleksi Belajar Simple Past Tense</h2>
+                
+                <div class="mb-8 text-center">
+                    <p class="text-lg text-gray-700 mb-4">Yuk, ceritakan pengalaman belajarmu hari ini! Refleksi akan membantu kamu memahami materi dengan lebih baik.</p>
+                    <div class="bg-gradient-to-r from-pink-100 to-purple-100 p-4 rounded-lg">
+                        <p class="text-pink-800 font-semibold">✨ Tidak ada jawaban yang salah! Ceritakan perasaan dan pikiranmu dengan jujur ✨</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Question 1: Understanding -->
+                    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-4">🧠 Pemahaman Materi</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Seberapa baik kamu memahami Simple Past Tense setelah belajar hari ini?</p>
+                        <div class="grid grid-cols-5 gap-3 mb-4">
+                            <button onclick="selectReflection('understanding', 1, '😵')" class="reflection-btn understanding-btn bg-red-100 hover:bg-red-200 text-red-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😵</div>
+                                <div class="text-sm font-semibold">Sangat Bingung</div>
+                            </button>
+                            <button onclick="selectReflection('understanding', 2, '😕')" class="reflection-btn understanding-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😕</div>
+                                <div class="text-sm font-semibold">Agak Bingung</div>
+                            </button>
+                            <button onclick="selectReflection('understanding', 3, '😐')" class="reflection-btn understanding-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😐</div>
+                                <div class="text-sm font-semibold">Lumayan Paham</div>
+                            </button>
+                            <button onclick="selectReflection('understanding', 4, '😊')" class="reflection-btn understanding-btn bg-green-100 hover:bg-green-200 text-green-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😊</div>
+                                <div class="text-sm font-semibold">Paham</div>
+                            </button>
+                            <button onclick="selectReflection('understanding', 5, '🤩')" class="reflection-btn understanding-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">🤩</div>
+                                <div class="text-sm font-semibold">Sangat Paham</div>
+                            </button>
+                        </div>
+                        <div id="understanding-feedback" class="hidden bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                            <p class="text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2: Difficulty -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-green-800 mb-4">⚡ Tingkat Kesulitan</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Bagaimana perasaanmu tentang tingkat kesulitan materi Simple Past Tense?</p>
+                        <div class="grid grid-cols-5 gap-3 mb-4">
+                            <button onclick="selectReflection('difficulty', 1, '😰')" class="reflection-btn difficulty-btn bg-red-100 hover:bg-red-200 text-red-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😰</div>
+                                <div class="text-sm font-semibold">Sangat Sulit</div>
+                            </button>
+                            <button onclick="selectReflection('difficulty', 2, '😟')" class="reflection-btn difficulty-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😟</div>
+                                <div class="text-sm font-semibold">Sulit</div>
+                            </button>
+                            <button onclick="selectReflection('difficulty', 3, '😌')" class="reflection-btn difficulty-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😌</div>
+                                <div class="text-sm font-semibold">Sedang</div>
+                            </button>
+                            <button onclick="selectReflection('difficulty', 4, '😄')" class="reflection-btn difficulty-btn bg-green-100 hover:bg-green-200 text-green-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😄</div>
+                                <div class="text-sm font-semibold">Mudah</div>
+                            </button>
+                            <button onclick="selectReflection('difficulty', 5, '😎')" class="reflection-btn difficulty-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😎</div>
+                                <div class="text-sm font-semibold">Sangat Mudah</div>
+                            </button>
+                        </div>
+                        <div id="difficulty-feedback" class="hidden bg-white p-4 rounded-lg border-l-4 border-green-500">
+                            <p class="text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3: Favorite Activity -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-purple-800 mb-4">❤️ Aktivitas Favorit</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Aktivitas mana yang paling kamu sukai dalam pembelajaran hari ini?</p>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <button onclick="selectReflection('favorite', 'materi', '📚')" class="reflection-btn favorite-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">📚</div>
+                                <div class="text-sm font-semibold">Membaca Materi</div>
+                            </button>
+                            <button onclick="selectReflection('favorite', 'simulasi', '✍️')" class="reflection-btn favorite-btn bg-green-100 hover:bg-green-200 text-green-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">✍️</div>
+                                <div class="text-sm font-semibold">Membuat Kalimat</div>
+                            </button>
+                            <button onclick="selectReflection('favorite', 'verbs', '📖')" class="reflection-btn favorite-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">📖</div>
+                                <div class="text-sm font-semibold">Belajar Kata Kerja</div>
+                            </button>
+                            <button onclick="selectReflection('favorite', 'kuis', '🎯')" class="reflection-btn favorite-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">🎯</div>
+                                <div class="text-sm font-semibold">Mengerjakan Kuis</div>
+                            </button>
+                        </div>
+                        <div id="favorite-feedback" class="hidden bg-white p-4 rounded-lg border-l-4 border-purple-500">
+                            <p class="text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 4: Confidence -->
+                    <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-orange-800 mb-4">💪 Rasa Percaya Diri</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Seberapa percaya diri kamu sekarang untuk menggunakan Simple Past Tense?</p>
+                        <div class="grid grid-cols-5 gap-3 mb-4">
+                            <button onclick="selectReflection('confidence', 1, '😨')" class="reflection-btn confidence-btn bg-red-100 hover:bg-red-200 text-red-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😨</div>
+                                <div class="text-sm font-semibold">Tidak PD</div>
+                            </button>
+                            <button onclick="selectReflection('confidence', 2, '😬')" class="reflection-btn confidence-btn bg-orange-100 hover:bg-orange-200 text-orange-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😬</div>
+                                <div class="text-sm font-semibold">Kurang PD</div>
+                            </button>
+                            <button onclick="selectReflection('confidence', 3, '🙂')" class="reflection-btn confidence-btn bg-yellow-100 hover:bg-yellow-200 text-yellow-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">🙂</div>
+                                <div class="text-sm font-semibold">Cukup PD</div>
+                            </button>
+                            <button onclick="selectReflection('confidence', 4, '😁')" class="reflection-btn confidence-btn bg-green-100 hover:bg-green-200 text-green-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">😁</div>
+                                <div class="text-sm font-semibold">Percaya Diri</div>
+                            </button>
+                            <button onclick="selectReflection('confidence', 5, '🔥')" class="reflection-btn confidence-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">🔥</div>
+                                <div class="text-sm font-semibold">Sangat PD</div>
+                            </button>
+                        </div>
+                        <div id="confidence-feedback" class="hidden bg-white p-4 rounded-lg border-l-4 border-orange-500">
+                            <p class="text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 5: Learning Goals -->
+                    <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-indigo-800 mb-4">🎯 Target Belajar Selanjutnya</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Apa yang ingin kamu pelajari lebih dalam tentang Simple Past Tense?</p>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <button onclick="selectReflection('goals', 'irregular', '🔤')" class="reflection-btn goals-btn bg-red-100 hover:bg-red-200 text-red-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">🔤</div>
+                                <div class="text-sm font-semibold">Irregular Verbs Lebih Banyak</div>
+                            </button>
+                            <button onclick="selectReflection('goals', 'sentences', '✏️')" class="reflection-btn goals-btn bg-green-100 hover:bg-green-200 text-green-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">✏️</div>
+                                <div class="text-sm font-semibold">Membuat Kalimat Kompleks</div>
+                            </button>
+                            <button onclick="selectReflection('goals', 'conversation', '💬')" class="reflection-btn goals-btn bg-blue-100 hover:bg-blue-200 text-blue-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">💬</div>
+                                <div class="text-sm font-semibold">Percakapan Sehari-hari</div>
+                            </button>
+                            <button onclick="selectReflection('goals', 'writing', '📝')" class="reflection-btn goals-btn bg-purple-100 hover:bg-purple-200 text-purple-800 p-4 rounded-lg transition-all text-center">
+                                <div class="text-3xl mb-2">📝</div>
+                                <div class="text-sm font-semibold">Menulis Cerita Masa Lalu</div>
+                            </button>
+                        </div>
+                        <div id="goals-feedback" class="hidden bg-white p-4 rounded-lg border-l-4 border-indigo-500">
+                            <p class="text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Note -->
+                    <div class="bg-gradient-to-r from-pink-50 to-rose-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-pink-800 mb-4">💌 Catatan Pribadi</h3>
+                        <p class="text-gray-700 mb-4 font-medium">Tulis pesan untuk dirimu sendiri tentang pembelajaran hari ini:</p>
+                        <textarea id="personal-note" placeholder="Contoh: Hari ini aku belajar Simple Past Tense dan merasa senang karena bisa membuat kalimat sendiri. Besok aku ingin berlatih lebih banyak irregular verbs..." 
+                                  class="w-full p-4 border-2 border-pink-200 rounded-lg focus:border-pink-500 focus:outline-none resize-none h-32 text-gray-700"></textarea>
+                        <button onclick="savePersonalNote()" class="mt-3 bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-lg transition-all">
+                            💾 Simpan Catatan
+                        </button>
+                        <div id="note-saved" class="hidden mt-3 bg-green-100 text-green-800 p-3 rounded-lg">
+                            ✅ Catatan berhasil disimpan! Kamu bisa melihatnya lagi nanti.
+                        </div>
+                    </div>
+                    
+                    <!-- Reflection Summary -->
+                    <div id="reflection-summary" class="hidden bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-semibold text-yellow-800 mb-4">📊 Ringkasan Refleksi</h3>
+                        <div id="summary-content" class="space-y-3 text-gray-700"></div>
+                        <div class="mt-6 text-center">
+                            <button onclick="downloadReflection()" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold transition-all mr-3">
+                                📄 Unduh Refleksi
+                            </button>
+                            <button onclick="resetReflection()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+                                🔄 Mulai Ulang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kuis Section -->
+        <div id="kuis" class="section hidden">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 card-hover">
+                <h2 class="text-3xl font-bold text-orange-800 mb-6 text-center">🎯 Kuis Simple Past Tense</h2>
+                
+                <div id="quiz-container">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-lg font-semibold text-gray-700">Soal <span id="question-number">1</span> dari 10</span>
+                            <div class="flex items-center space-x-4">
+                                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full font-semibold">Skor: <span id="score">0</span>%</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">Benar: <span id="correct-count">0</span>/10</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="progress-bar" class="bg-orange-500 h-3 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="question-container" class="mb-8">
+                        <h3 id="question-text" class="text-xl font-semibold text-gray-800 mb-6">Pilih bentuk lampau yang benar dari kata "play":</h3>
+                        <div id="options-container" class="space-y-3">
+                            <button onclick="selectQuizAnswer(0)" class="quiz-option w-full text-left bg-gray-50 hover:bg-orange-100 p-4 rounded-lg transition-all border-2 border-transparent hover:border-orange-300">
+                                A. played
+                            </button>
+                            <button onclick="selectQuizAnswer(1)" class="quiz-option w-full text-left bg-gray-50 hover:bg-orange-100 p-4 rounded-lg transition-all border-2 border-transparent hover:border-orange-300">
+                                B. plaied
+                            </button>
+                            <button onclick="selectQuizAnswer(2)" class="quiz-option w-full text-left bg-gray-50 hover:bg-orange-100 p-4 rounded-lg transition-all border-2 border-transparent hover:border-orange-300">
+                                C. playied
+                            </button>
+                            <button onclick="selectQuizAnswer(3)" class="quiz-option w-full text-left bg-gray-50 hover:bg-orange-100 p-4 rounded-lg transition-all border-2 border-transparent hover:border-orange-300">
+                                D. plays
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button id="next-quiz-btn" onclick="nextQuizQuestion()" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Soal Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="quiz-result" class="hidden text-center">
+                    <div class="mb-6">
+                        <div id="result-emoji" class="text-6xl mb-4">🎉</div>
+                        <h3 id="result-title" class="text-2xl font-bold text-orange-800 mb-2">Selamat!</h3>
+                        <p id="result-message" class="text-lg text-gray-700 mb-4">Kamu telah menyelesaikan kuis Simple Past Tense!</p>
+                        <div class="bg-orange-100 p-6 rounded-lg inline-block">
+                            <p class="text-2xl font-bold text-orange-800 mb-2">Skor Akhir: <span id="final-score">0</span>%</p>
+                            <p class="text-lg text-orange-700">Jawaban Benar: <span id="final-correct">0</span>/10</p>
+                        </div>
+                    </div>
+                    <button onclick="restartQuiz()" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-all transform hover:scale-105">
+                        🔄 Coba Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'materi';
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+        let correctAnswers = 0;
+        let selectedQuizAnswer = null;
+        
+        // Reflection variables
+        let reflectionData = {
+            understanding: null,
+            difficulty: null,
+            favorite: null,
+            confidence: null,
+            goals: null,
+            personalNote: ''
+        };
+        
+        // Sentence builder variables
+        let selectedSubject = '';
+        let selectedVerb = '';
+        let selectedVerbIndo = '';
+        let selectedObject = '';
+        let selectedObjectIndo = '';
+        let selectedTime = '';
+        let selectedTimeIndo = '';
+        
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Pilih bentuk lampau yang benar dari kata 'play':",
+                options: ["played", "plaied", "playied", "plays"],
+                correct: 0
+            },
+            {
+                question: "Apa bentuk lampau dari kata 'go'?",
+                options: ["goed", "went", "goes", "going"],
+                correct: 1
+            },
+            {
+                question: "Lengkapi kalimat: 'She _____ a book yesterday.'",
+                options: ["read", "reads", "reading", "readed"],
+                correct: 0
+            },
+            {
+                question: "Pilih kalimat yang benar:",
+                options: [
+                    "I did not watched TV last night.",
+                    "I not watched TV last night.",
+                    "I did not watch TV last night.",
+                    "I didn't watched TV last night."
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa bentuk lampau dari kata 'eat'?",
+                options: ["eated", "ate", "eaten", "eating"],
+                correct: 1
+            },
+            {
+                question: "Lengkapi kalimat: '_____ you visit your friend yesterday?'",
+                options: ["Do", "Does", "Did", "Are"],
+                correct: 2
+            },
+            {
+                question: "Pilih bentuk lampau yang benar dari kata 'study':",
+                options: ["studyed", "studied", "studyied", "studies"],
+                correct: 1
+            },
+            {
+                question: "Kalimat mana yang menggunakan Simple Past Tense?",
+                options: [
+                    "I am playing football now.",
+                    "I play football every day.",
+                    "I played football yesterday.",
+                    "I will play football tomorrow."
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa bentuk lampau dari kata 'make'?",
+                options: ["maked", "made", "making", "makes"],
+                correct: 1
+            },
+            {
+                question: "Pilih kalimat negatif yang benar:",
+                options: [
+                    "She didn't came to school.",
+                    "She did not come to school.",
+                    "She not came to school.",
+                    "She don't come to school."
+                ],
+                correct: 1
+            }
+        ];
+
+        // Show section function
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            currentSection = sectionName;
+            
+            // Update nav button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-white', 'ring-opacity-50');
+            });
+            event.target.classList.add('ring-4', 'ring-white', 'ring-opacity-50');
+            
+            // Add slide-in animation to new section
+            if (sectionName === 'materi') {
+                setTimeout(() => {
+                    document.querySelectorAll('.slide-in').forEach((element, index) => {
+                        setTimeout(() => {
+                            element.style.animationDelay = `${index * 0.2}s`;
+                        }, index * 100);
+                    });
+                }, 100);
+            }
+        }
+
+        // Sentence builder functions
+        function selectSubject(subject) {
+            selectedSubject = subject;
+            updateButtonSelection('.subject-btn', event.target);
+            updateSentenceDisplay();
+        }
+
+        function selectVerb(verb, indo) {
+            selectedVerb = verb;
+            selectedVerbIndo = indo;
+            updateButtonSelection('.verb-btn', event.target);
+            updateSentenceDisplay();
+        }
+
+        function selectObject(object, indo) {
+            selectedObject = object;
+            selectedObjectIndo = indo;
+            updateButtonSelection('.object-btn', event.target);
+            updateSentenceDisplay();
+        }
+
+        function selectTime(time, indo) {
+            selectedTime = time;
+            selectedTimeIndo = indo;
+            updateButtonSelection('.time-btn', event.target);
+            updateSentenceDisplay();
+        }
+
+        function updateButtonSelection(selector, selectedButton) {
+            document.querySelectorAll(selector).forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2');
+            });
+            selectedButton.classList.add('ring-2', 'ring-offset-2');
+        }
+
+        function updateSentenceDisplay() {
+            const display = document.getElementById('sentence-display');
+            
+            if (selectedSubject && selectedVerb && selectedObject) {
+                const englishSentence = `${selectedSubject} ${selectedVerb} ${selectedObject}${selectedTime ? ' ' + selectedTime : ''}.`;
+                const indonesianSentence = `${getIndonesianSubject(selectedSubject)} ${selectedVerbIndo} ${selectedObjectIndo}${selectedTimeIndo ? ' ' + selectedTimeIndo : ''}.`;
+                
+                display.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-800 mb-4">✨ Kalimat Kamu ✨</div>
+                        <div class="space-y-3">
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                                <p class="text-sm text-gray-600 mb-1">Bahasa Inggris:</p>
+                                <p class="text-lg font-semibold text-gray-800">"${englishSentence}"</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                                <p class="text-sm text-gray-600 mb-1">Bahasa Indonesia:</p>
+                                <p class="text-lg font-semibold text-gray-800">"${indonesianSentence}"</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-sm text-green-600">Bagus! Ini adalah kalimat Simple Past yang sempurna! 🎉</div>
+                    </div>
+                `;
+            } else {
+                display.innerHTML = '<p class="text-gray-500 text-center">Buat kalimatmu dengan memilih pilihan di sebelah kiri!</p>';
+            }
+        }
+
+        function getIndonesianSubject(subject) {
+            const subjects = {
+                'I': 'Saya',
+                'You': 'Kamu',
+                'He': 'Dia',
+                'She': 'Dia',
+                'We': 'Kami',
+                'They': 'Mereka'
+            };
+            return subjects[subject] || subject;
+        }
+
+        function clearSentence() {
+            selectedSubject = '';
+            selectedVerb = '';
+            selectedVerbIndo = '';
+            selectedObject = '';
+            selectedObjectIndo = '';
+            selectedTime = '';
+            selectedTimeIndo = '';
+            
+            document.querySelectorAll('.subject-btn, .verb-btn, .object-btn, .time-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2');
+            });
+            
+            updateSentenceDisplay();
+        }
+
+        function generateRandomSentence() {
+            const subjects = ['I', 'You', 'He', 'She', 'We', 'They'];
+            const verbs = [
+                {en: 'played', id: 'bermain'},
+                {en: 'watched', id: 'menonton'},
+                {en: 'visited', id: 'mengunjungi'},
+                {en: 'studied', id: 'belajar'},
+                {en: 'cooked', id: 'memasak'},
+                {en: 'went', id: 'pergi'}
+            ];
+            const objects = [
+                {en: 'football', id: 'sepak bola'},
+                {en: 'TV', id: 'TV'},
+                {en: 'my friend', id: 'teman saya'},
+                {en: 'English', id: 'bahasa Inggris'},
+                {en: 'dinner', id: 'makan malam'},
+                {en: 'to school', id: 'ke sekolah'}
+            ];
+            const times = [
+                {en: 'yesterday', id: 'kemarin'},
+                {en: 'last week', id: 'minggu lalu'},
+                {en: 'this morning', id: 'tadi pagi'},
+                {en: 'last night', id: 'tadi malam'}
+            ];
+            
+            selectedSubject = subjects[Math.floor(Math.random() * subjects.length)];
+            const randomVerb = verbs[Math.floor(Math.random() * verbs.length)];
+            selectedVerb = randomVerb.en;
+            selectedVerbIndo = randomVerb.id;
+            const randomObject = objects[Math.floor(Math.random() * objects.length)];
+            selectedObject = randomObject.en;
+            selectedObjectIndo = randomObject.id;
+            const randomTime = times[Math.floor(Math.random() * times.length)];
+            selectedTime = randomTime.en;
+            selectedTimeIndo = randomTime.id;
+            
+            updateSentenceDisplay();
+        }
+
+        function makeSentenceType(type) {
+            if (!selectedSubject || !selectedVerb || !selectedObject) {
+                alert('Silakan buat kalimat lengkap terlebih dahulu!');
+                return;
+            }
+            
+            const display = document.getElementById('sentence-display');
+            let englishSentence = '';
+            let indonesianSentence = '';
+            
+            // Get base verb (remove -ed for regular verbs or use irregular base forms)
+            const baseVerb = getBaseVerb(selectedVerb);
+            const baseVerbIndo = getBaseVerbIndo(selectedVerb, selectedVerbIndo);
+            
+            switch(type) {
+                case 'positive':
+                    englishSentence = `${selectedSubject} ${selectedVerb} ${selectedObject}${selectedTime ? ' ' + selectedTime : ''}.`;
+                    indonesianSentence = `${getIndonesianSubject(selectedSubject)} ${selectedVerbIndo} ${selectedObjectIndo}${selectedTimeIndo ? ' ' + selectedTimeIndo : ''}.`;
+                    break;
+                case 'negative':
+                    englishSentence = `${selectedSubject} did not ${baseVerb} ${selectedObject}${selectedTime ? ' ' + selectedTime : ''}.`;
+                    indonesianSentence = `${getIndonesianSubject(selectedSubject)} tidak ${baseVerbIndo} ${selectedObjectIndo}${selectedTimeIndo ? ' ' + selectedTimeIndo : ''}.`;
+                    break;
+                case 'question':
+                    englishSentence = `Did ${selectedSubject.toLowerCase()} ${baseVerb} ${selectedObject}${selectedTime ? ' ' + selectedTime : ''}?`;
+                    indonesianSentence = `Apakah ${getIndonesianSubject(selectedSubject).toLowerCase()} ${baseVerbIndo} ${selectedObjectIndo}${selectedTimeIndo ? ' ' + selectedTimeIndo : ''}?`;
+                    break;
+            }
+            
+            const typeColors = {
+                positive: 'text-green-800',
+                negative: 'text-red-800',
+                question: 'text-blue-800'
+            };
+            
+            const typeEmojis = {
+                positive: '✅',
+                negative: '❌',
+                question: '❓'
+            };
+            
+            const typeNames = {
+                positive: 'Positif',
+                negative: 'Negatif',
+                question: 'Tanya'
+            };
+            
+            display.innerHTML = `
+                <div class="text-center">
+                    <div class="text-2xl font-bold ${typeColors[type]} mb-4">${typeEmojis[type]} Kalimat ${typeNames[type]}</div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                            <p class="text-sm text-gray-600 mb-1">Bahasa Inggris:</p>
+                            <p class="text-lg font-semibold text-gray-800">"${englishSentence}"</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                            <p class="text-sm text-gray-600 mb-1">Bahasa Indonesia:</p>
+                            <p class="text-lg font-semibold text-gray-800">"${indonesianSentence}"</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-600">Sempurna! Struktur kalimat ${typeNames[type].toLowerCase()} yang benar! 🎉</div>
+                </div>
+            `;
+        }
+
+        function getBaseVerb(pastVerb) {
+            const irregularVerbs = {
+                'went': 'go',
+                'ate': 'eat',
+                'saw': 'see',
+                'bought': 'buy',
+                'came': 'come',
+                'took': 'take',
+                'gave': 'give',
+                'made': 'make'
+            };
+            
+            if (irregularVerbs[pastVerb]) {
+                return irregularVerbs[pastVerb];
+            }
+            
+            // For regular verbs, remove -ed
+            if (pastVerb.endsWith('ed')) {
+                return pastVerb.slice(0, -2);
+            }
+            
+            return pastVerb;
+        }
+
+        function getBaseVerbIndo(pastVerb, pastVerbIndo) {
+            // For Indonesian, we use the same base form
+            return pastVerbIndo;
+        }
+
+        // Verb section functions
+        function showVerbType(type) {
+            document.getElementById('regular-verbs').classList.toggle('hidden', type !== 'regular');
+            document.getElementById('irregular-verbs').classList.toggle('hidden', type !== 'irregular');
+            
+            // Update tab styles
+            document.getElementById('regular-tab').classList.toggle('bg-purple-500', type === 'regular');
+            document.getElementById('regular-tab').classList.toggle('text-white', type === 'regular');
+            document.getElementById('regular-tab').classList.toggle('text-gray-600', type !== 'regular');
+            
+            document.getElementById('irregular-tab').classList.toggle('bg-purple-500', type === 'irregular');
+            document.getElementById('irregular-tab').classList.toggle('text-white', type === 'irregular');
+            document.getElementById('irregular-tab').classList.toggle('text-gray-600', type !== 'irregular');
+        }
+
+        function showVerbExample(baseVerb, pastVerb, meaning, englishExample, indonesianExample) {
+            const exampleDiv = document.getElementById('verb-example');
+            const content = document.getElementById('example-content');
+            
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-indigo-500">
+                        <h5 class="font-semibold text-indigo-800 mb-3">Bentuk Kata Kerja:</h5>
+                        <div class="space-y-2">
+                            <p><strong>Dasar:</strong> ${baseVerb} (${meaning})</p>
+                            <p><strong>Lampau:</strong> ${pastVerb}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-purple-500">
+                        <h5 class="font-semibold text-purple-800 mb-3">Contoh Kalimat:</h5>
+                        <div class="space-y-2">
+                            <p class="italic text-gray-700">"${englishExample}"</p>
+                            <p class="italic text-gray-600">"${indonesianExample}"</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            exampleDiv.classList.remove('hidden');
+            exampleDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Quiz functions
+        function selectQuizAnswer(answerIndex) {
+            selectedQuizAnswer = answerIndex;
+            
+            // Update button styles
+            document.querySelectorAll('.quiz-option').forEach((btn, index) => {
+                btn.classList.remove('bg-orange-200', 'border-orange-500');
+                if (index === answerIndex) {
+                    btn.classList.add('bg-orange-200', 'border-orange-500');
+                }
+            });
+            
+            // Enable next button
+            document.getElementById('next-quiz-btn').disabled = false;
+        }
+
+        function nextQuizQuestion() {
+            // Check answer
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            // Show correct/wrong answers
+            options.forEach((btn, index) => {
+                if (index === currentQuestion.correct) {
+                    btn.classList.add('correct-answer');
+                } else if (index === selectedQuizAnswer && index !== currentQuestion.correct) {
+                    btn.classList.add('wrong-answer');
+                }
+            });
+            
+            // Update score
+            if (selectedQuizAnswer === currentQuestion.correct) {
+                correctAnswers++;
+                document.getElementById('correct-count').textContent = correctAnswers;
+            }
+            
+            // Calculate percentage score
+            quizScore = Math.round((correctAnswers / quizQuestions.length) * 100);
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = quizScore;
+            scoreElement.classList.add('score-animation');
+            setTimeout(() => scoreElement.classList.remove('score-animation'), 500);
+            
+            // Wait a moment to show the result, then proceed
+            setTimeout(() => {
+                currentQuestionIndex++;
+                
+                if (currentQuestionIndex < quizQuestions.length) {
+                    loadQuizQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }, 1500);
+        }
+
+        function loadQuizQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            
+            document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+            document.getElementById('question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <button onclick="selectQuizAnswer(${index})" class="quiz-option w-full text-left bg-gray-50 hover:bg-orange-100 p-4 rounded-lg transition-all border-2 border-transparent hover:border-orange-300">
+                    ${String.fromCharCode(65 + index)}. ${option}
+                </button>
+            `).join('');
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            
+            // Reset selection
+            selectedQuizAnswer = null;
+            document.getElementById('next-quiz-btn').disabled = true;
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            
+            document.getElementById('final-score').textContent = quizScore;
+            document.getElementById('final-correct').textContent = correctAnswers;
+            
+            // Customize result message based on score
+            const resultEmoji = document.getElementById('result-emoji');
+            const resultTitle = document.getElementById('result-title');
+            const resultMessage = document.getElementById('result-message');
+            
+            if (quizScore === 100) {
+                resultEmoji.textContent = '🏆';
+                resultTitle.textContent = 'Sempurna!';
+                resultMessage.textContent = 'Kamu adalah master Simple Past Tense! Luar biasa!';
+            } else if (quizScore >= 80) {
+                resultEmoji.textContent = '🎉';
+                resultTitle.textContent = 'Excellent!';
+                resultMessage.textContent = 'Kamu sangat memahami Simple Past Tense dengan baik!';
+            } else if (quizScore >= 60) {
+                resultEmoji.textContent = '👍';
+                resultTitle.textContent = 'Bagus!';
+                resultMessage.textContent = 'Kamu sudah cukup memahami materi. Terus berlatih!';
+            } else {
+                resultEmoji.textContent = '💪';
+                resultTitle.textContent = 'Tetap Semangat!';
+                resultMessage.textContent = 'Pelajari lagi materinya dan coba lagi. Kamu pasti bisa!';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            correctAnswers = 0;
+            selectedQuizAnswer = null;
+            
+            document.getElementById('score').textContent = '0';
+            document.getElementById('correct-count').textContent = '0';
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            
+            loadQuizQuestion();
+        }
+
+        // Reflection functions
+        function selectReflection(category, value, emoji) {
+            reflectionData[category] = { value, emoji };
+            
+            // Update button selection
+            document.querySelectorAll(`.${category}-btn`).forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-offset-2', 'ring-opacity-50');
+            });
+            event.target.classList.add('ring-4', 'ring-offset-2', 'ring-opacity-50');
+            
+            // Show feedback
+            showReflectionFeedback(category, value, emoji);
+            
+            // Check if all questions are answered
+            checkReflectionComplete();
+        }
+
+        function showReflectionFeedback(category, value, emoji) {
+            const feedbackDiv = document.getElementById(`${category}-feedback`);
+            const feedbacks = {
+                understanding: {
+                    1: "Tidak apa-apa merasa bingung! 😵 Belajar bahasa memang butuh waktu. Coba baca materi lagi pelan-pelan dan jangan ragu bertanya pada guru.",
+                    2: "Wajar kalau masih agak bingung! 😕 Kamu sudah berusaha dengan baik. Terus berlatih dan fokus pada bagian yang belum dipahami.",
+                    3: "Bagus! 😐 Kamu sudah memahami sebagian besar materi. Terus berlatih untuk memahami lebih dalam lagi.",
+                    4: "Hebat! 😊 Kamu sudah paham dengan baik. Sekarang saatnya berlatih lebih banyak untuk mengasah kemampuan.",
+                    5: "Luar biasa! 🤩 Kamu benar-benar menguasai materi ini. Kamu bisa membantu teman-teman yang masih kesulitan!"
+                },
+                difficulty: {
+                    1: "Jangan menyerah! 😰 Setiap orang punya kecepatan belajar yang berbeda. Yang penting kamu terus berusaha dan tidak takut untuk bertanya.",
+                    2: "Tetap semangat! 😟 Kesulitan adalah bagian dari proses belajar. Coba pecah materi menjadi bagian-bagian kecil.",
+                    3: "Bagus! 😌 Tingkat kesulitan yang pas membantu kamu belajar dengan efektif. Terus pertahankan semangat belajarmu!",
+                    4: "Keren! 😄 Kamu bisa mengikuti materi dengan baik. Mungkin kamu siap untuk tantangan yang lebih menantang!",
+                    5: "Amazing! 😎 Sepertinya kamu sudah sangat siap dengan materi ini. Coba eksplorasi lebih dalam atau bantu teman-temanmu!"
+                },
+                favorite: {
+                    'materi': "Bagus! 📚 Kamu suka membaca dan memahami konsep. Ini menunjukkan kamu adalah learner yang teliti dan suka memahami dasar-dasar dengan baik.",
+                    'simulasi': "Keren! ✍️ Kamu suka praktik langsung! Ini bagus karena dengan berlatih membuat kalimat, kamu akan semakin mahir menggunakan Simple Past Tense.",
+                    'verbs': "Hebat! 📖 Kamu suka mempelajari kosakata. Menguasai banyak kata kerja akan membuatmu lebih percaya diri dalam berbahasa Inggris.",
+                    'kuis': "Mantap! 🎯 Kamu suka tantangan dan mengukur kemampuan. Ini menunjukkan kamu adalah siswa yang kompetitif dan suka berkembang!"
+                },
+                confidence: {
+                    1: "Tidak apa-apa! 😨 Rasa percaya diri akan tumbuh seiring dengan latihan. Mulai dari hal-hal kecil dan rayakan setiap kemajuan yang kamu buat.",
+                    2: "Wajar kok! 😬 Banyak orang merasa kurang percaya diri saat belajar bahasa baru. Yang penting kamu terus berlatih tanpa takut salah.",
+                    3: "Bagus! 🙂 Kamu sudah cukup percaya diri. Terus berlatih dan jangan takut untuk mencoba menggunakan Simple Past Tense dalam percakapan.",
+                    4: "Hebat! 😁 Rasa percaya diri yang baik akan membantu kamu belajar lebih cepat. Terus gunakan Simple Past Tense dalam kehidupan sehari-hari!",
+                    5: "Luar biasa! 🔥 Kepercayaan diri yang tinggi adalah kunci sukses belajar bahasa. Kamu siap menggunakan Simple Past Tense kapan saja!"
+                },
+                goals: {
+                    'irregular': "Pilihan yang bagus! 🔤 Irregular verbs memang perlu dihafalkan khusus. Buatlah flashcard atau lagu untuk memudahkan mengingat.",
+                    'sentences': "Excellent! ✏️ Membuat kalimat yang lebih kompleks akan meningkatkan kemampuan komunikasimu. Coba gabungkan beberapa klausa!",
+                    'conversation': "Perfect! 💬 Menggunakan Simple Past Tense dalam percakapan akan membuatmu lebih natural berbahasa Inggris. Practice makes perfect!",
+                    'writing': "Wonderful! 📝 Menulis cerita masa lalu akan melatih kreativitas dan kemampuan grammar secara bersamaan. Mulai dari cerita pendek!"
+                }
+            };
+            
+            feedbackDiv.innerHTML = `<p class="text-gray-700">${emoji} ${feedbacks[category][value]}</p>`;
+            feedbackDiv.classList.remove('hidden');
+        }
+
+        function checkReflectionComplete() {
+            const completed = Object.values(reflectionData).filter(val => val !== null && val !== '').length;
+            if (completed >= 4) { // At least 4 out of 5 questions answered (excluding personal note)
+                setTimeout(() => {
+                    updateReflectionSummary();
+                    document.getElementById('reflection-summary').classList.remove('hidden');
+                    document.getElementById('reflection-summary').scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+            }
+        }
+
+        function updateReflectionSummary() {
+            const summaryContent = document.getElementById('summary-content');
+            let summaryHTML = '<div class="grid md:grid-cols-2 gap-4">';
+            
+            if (reflectionData.understanding) {
+                const labels = ['', 'Sangat Bingung', 'Agak Bingung', 'Lumayan Paham', 'Paham', 'Sangat Paham'];
+                summaryHTML += `<div class="bg-white p-3 rounded-lg border-l-4 border-blue-500">
+                    <p><strong>🧠 Pemahaman:</strong> ${reflectionData.understanding.emoji} ${labels[reflectionData.understanding.value]}</p>
+                </div>`;
+            }
+            
+            if (reflectionData.difficulty) {
+                const labels = ['', 'Sangat Sulit', 'Sulit', 'Sedang', 'Mudah', 'Sangat Mudah'];
+                summaryHTML += `<div class="bg-white p-3 rounded-lg border-l-4 border-green-500">
+                    <p><strong>⚡ Kesulitan:</strong> ${reflectionData.difficulty.emoji} ${labels[reflectionData.difficulty.value]}</p>
+                </div>`;
+            }
+            
+            if (reflectionData.favorite) {
+                const labels = {
+                    'materi': 'Membaca Materi',
+                    'simulasi': 'Membuat Kalimat',
+                    'verbs': 'Belajar Kata Kerja',
+                    'kuis': 'Mengerjakan Kuis'
+                };
+                summaryHTML += `<div class="bg-white p-3 rounded-lg border-l-4 border-purple-500">
+                    <p><strong>❤️ Favorit:</strong> ${reflectionData.favorite.emoji} ${labels[reflectionData.favorite.value]}</p>
+                </div>`;
+            }
+            
+            if (reflectionData.confidence) {
+                const labels = ['', 'Tidak PD', 'Kurang PD', 'Cukup PD', 'Percaya Diri', 'Sangat PD'];
+                summaryHTML += `<div class="bg-white p-3 rounded-lg border-l-4 border-orange-500">
+                    <p><strong>💪 Percaya Diri:</strong> ${reflectionData.confidence.emoji} ${labels[reflectionData.confidence.value]}</p>
+                </div>`;
+            }
+            
+            if (reflectionData.goals) {
+                const labels = {
+                    'irregular': 'Irregular Verbs Lebih Banyak',
+                    'sentences': 'Membuat Kalimat Kompleks',
+                    'conversation': 'Percakapan Sehari-hari',
+                    'writing': 'Menulis Cerita Masa Lalu'
+                };
+                summaryHTML += `<div class="bg-white p-3 rounded-lg border-l-4 border-indigo-500">
+                    <p><strong>🎯 Target:</strong> ${reflectionData.goals.emoji} ${labels[reflectionData.goals.value]}</p>
+                </div>`;
+            }
+            
+            summaryHTML += '</div>';
+            
+            if (reflectionData.personalNote) {
+                summaryHTML += `<div class="mt-4 bg-white p-4 rounded-lg border-l-4 border-pink-500">
+                    <p><strong>💌 Catatan Pribadi:</strong></p>
+                    <p class="italic text-gray-600 mt-2">"${reflectionData.personalNote}"</p>
+                </div>`;
+            }
+            
+            summaryContent.innerHTML = summaryHTML;
+        }
+
+        function savePersonalNote() {
+            const note = document.getElementById('personal-note').value.trim();
+            if (note) {
+                reflectionData.personalNote = note;
+                document.getElementById('note-saved').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('note-saved').classList.add('hidden');
+                }, 3000);
+                
+                // Update summary if it's already shown
+                if (!document.getElementById('reflection-summary').classList.contains('hidden')) {
+                    updateReflectionSummary();
+                }
+            } else {
+                alert('Silakan tulis catatan terlebih dahulu!');
+            }
+        }
+
+        function downloadReflection() {
+            const today = new Date().toLocaleDateString('id-ID');
+            let content = `REFLEKSI BELAJAR SIMPLE PAST TENSE\nTanggal: ${today}\n\n`;
+            
+            if (reflectionData.understanding) {
+                const labels = ['', 'Sangat Bingung', 'Agak Bingung', 'Lumayan Paham', 'Paham', 'Sangat Paham'];
+                content += `🧠 Pemahaman Materi: ${labels[reflectionData.understanding.value]}\n`;
+            }
+            
+            if (reflectionData.difficulty) {
+                const labels = ['', 'Sangat Sulit', 'Sulit', 'Sedang', 'Mudah', 'Sangat Mudah'];
+                content += `⚡ Tingkat Kesulitan: ${labels[reflectionData.difficulty.value]}\n`;
+            }
+            
+            if (reflectionData.favorite) {
+                const labels = {
+                    'materi': 'Membaca Materi',
+                    'simulasi': 'Membuat Kalimat',
+                    'verbs': 'Belajar Kata Kerja',
+                    'kuis': 'Mengerjakan Kuis'
+                };
+                content += `❤️ Aktivitas Favorit: ${labels[reflectionData.favorite.value]}\n`;
+            }
+            
+            if (reflectionData.confidence) {
+                const labels = ['', 'Tidak PD', 'Kurang PD', 'Cukup PD', 'Percaya Diri', 'Sangat PD'];
+                content += `💪 Rasa Percaya Diri: ${labels[reflectionData.confidence.value]}\n`;
+            }
+            
+            if (reflectionData.goals) {
+                const labels = {
+                    'irregular': 'Irregular Verbs Lebih Banyak',
+                    'sentences': 'Membuat Kalimat Kompleks',
+                    'conversation': 'Percakapan Sehari-hari',
+                    'writing': 'Menulis Cerita Masa Lalu'
+                };
+                content += `🎯 Target Belajar Selanjutnya: ${labels[reflectionData.goals.value]}\n`;
+            }
+            
+            if (reflectionData.personalNote) {
+                content += `\n💌 Catatan Pribadi:\n"${reflectionData.personalNote}"\n`;
+            }
+            
+            content += `\n---\nDibuat dengan Simple Past Tense Adventure\nMedia Pembelajaran Interaktif`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Refleksi_Simple_Past_Tense_${today.replace(/\//g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function resetReflection() {
+            if (confirm('Apakah kamu yakin ingin mengulang refleksi dari awal?')) {
+                reflectionData = {
+                    understanding: null,
+                    difficulty: null,
+                    favorite: null,
+                    confidence: null,
+                    goals: null,
+                    personalNote: ''
+                };
+                
+                // Reset all buttons
+                document.querySelectorAll('.reflection-btn').forEach(btn => {
+                    btn.classList.remove('ring-4', 'ring-offset-2', 'ring-opacity-50');
+                });
+                
+                // Hide all feedback
+                document.querySelectorAll('[id$="-feedback"]').forEach(feedback => {
+                    feedback.classList.add('hidden');
+                });
+                
+                // Clear personal note
+                document.getElementById('personal-note').value = '';
+                document.getElementById('note-saved').classList.add('hidden');
+                
+                // Hide summary
+                document.getElementById('reflection-summary').classList.add('hidden');
+                
+                // Scroll to top of reflection section
+                document.getElementById('refleksi').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show materi section by default
+            showSection('materi');
+            
+            // Initialize quiz
+            loadQuizQuestion();
+            
+            // Add animation delays for slide-in elements
+            setTimeout(() => {
+                document.querySelectorAll('.slide-in').forEach((element, index) => {
+                    element.style.animationDelay = `${index * 0.2}s`;
+                });
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9852e4789480fd3e',t:'MTc1ODg5MTA4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
